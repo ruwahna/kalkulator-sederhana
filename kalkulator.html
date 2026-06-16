@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Ilmiah Modern</title>
+    <!-- Google Fonts untuk Tipografi Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Mengimpor file CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <!-- KARTU KALKULATOR UTAMA -->
+        <div class="calculator-card">
+            <div class="card-header">
+                <span class="card-title">🧮 Kalkulator Ilmiah</span>
+                <!-- Tombol Ganti Tema (Dark / Light) -->
+                <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" title="Ganti Tema">🌙</button>
+            </div>
+
+            <!-- Layar Display Hasil & Ekspresi -->
+            <div class="display-screen">
+                <div class="expression" id="display-expr"></div>
+                <div class="main-value" id="display-result">0</div>
+            </div>
+
+            <!-- Grid Tombol Kalkulator (5 Kolom) -->
+            <div class="buttons-grid">
+                <!-- Baris 1: Kontrol & Operasi -->
+                <button class="btn btn-clear" onclick="clearAll()">AC</button>
+                <button class="btn btn-sci" onclick="inputParenthesis('(')">(</button>
+                <button class="btn btn-sci" onclick="inputParenthesis(')')">)</button>
+                <button class="btn btn-op" onclick="backspace()" title="Hapus Karakter">⌫</button>
+                <button class="btn btn-op" onclick="inputOperator('/')">÷</button>
+
+                <!-- Baris 2: Scientific & Operator -->
+                <button class="btn btn-sci" onclick="runScientific('sqr')">x²</button>
+                <button class="btn btn-sci" onclick="runScientific('sqrt')">√</button>
+                <button class="btn btn-sci" onclick="inputConstant('pi')">π</button>
+                <button class="btn btn-sci" onclick="inputConstant('e')">e</button>
+                <button class="btn btn-op" onclick="inputOperator('*')">×</button>
+
+                <!-- Baris 3: Angka & Operator -->
+                <button class="btn btn-num" onclick="inputNumber('7')">7</button>
+                <button class="btn btn-num" onclick="inputNumber('8')">8</button>
+                <button class="btn btn-num" onclick="inputNumber('9')">9</button>
+                <button class="btn btn-sci" onclick="runScientific('percent')">%</button>
+                <button class="btn btn-op" onclick="inputOperator('-')">−</button>
+
+                <!-- Baris 4: Angka & Operator -->
+                <button class="btn btn-num" onclick="inputNumber('4')">4</button>
+                <button class="btn btn-num" onclick="inputNumber('5')">5</button>
+                <button class="btn btn-num" onclick="inputNumber('6')">6</button>
+                <button class="btn btn-sci" onclick="runScientific('sign')">+/-</button>
+                <button class="btn btn-op" onclick="inputOperator('+')">+</button>
+
+                <!-- Baris 5 & 6: Angka, Desimal & Tombol Sama Dengan -->
+                <button class="btn btn-num" onclick="inputNumber('1')">1</button>
+                <button class="btn btn-num" onclick="inputNumber('2')">2</button>
+                <button class="btn btn-num" onclick="inputNumber('3')">3</button>
+                <button class="btn btn-num" onclick="inputDecimal()">.</button>
+                <!-- Tombol Sama Dengan Vertikal (Span 2 Baris) -->
+                <button class="btn btn-equals" onclick="calculate()" style="grid-row: span 2; height: 100%;">=</button>
+
+                <!-- Baris 6: Tombol Nol Lebar (Span 4 Kolom) -->
+                <button class="btn btn-num" onclick="inputNumber('0')" style="grid-column: span 4;">0</button>
+            </div>
+        </div>
+
+        <!-- PANEL SIDEBAR (KANAN) -->
+        <div class="sidebar-panels">
+
+            <!-- Panel Riwayat Perhitungan -->
+            <div class="panel">
+                <div class="panel-title">
+                    <span>📋 Riwayat Perhitungan</span>
+                    <button class="btn-text-action" onclick="clearHistory()">Hapus Semua</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="history-empty">Belum ada riwayat perhitungan</div>
+                </div>
+            </div>
+
+            <!-- Panel Hasil Pengujian Otomatis (Kriteria Tugas) -->
+            <div class="panel">
+                <div class="panel-title">
+                    <span>🧪 Hasil Pengujian Kualitas Kode (Uji Unit)</span>
+                </div>
+                <div class="test-results-container" id="test-results">
+                    <!-- Hasil Test dimuat otomatis melalui JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Mengimpor file Logic JavaScript Eksternal -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
